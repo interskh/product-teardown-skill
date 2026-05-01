@@ -40,15 +40,21 @@ Follow these steps in sequence to produce a complete teardown:
 3. **Capture visuals** — Use `references/visual-ingestion-guide.md` to capture the *visible product surface* — what text-based signals can't show. For each competitor, collect: a full-page homepage screenshot, the URL of one first-party demo video (vendor-published), and the URL of one in-depth third-party review video. Then run the prompts in `references/visual-ux-prompts.md` against your runtime's vision/video model.  
    _Validation checkpoint: Before proceeding, confirm you have a homepage screenshot plus at least one demo or review video transcript per competitor._
 
-   > **⚠️ How to fetch YouTube content — read this before step 3.**
-   > **DO NOT use WebFetch on YouTube URLs.** WebFetch returns only the page chrome (header/footer/nav), never the transcript or video content. This is a common failure mode that wastes tool budget and produces empty evidence.
+   > **⚠️ Visual content has two halves — capture BOTH.**
+   > Audio (transcript) and visual (frames) are independent signals. The transcript tells you what they *said*; the frames tell you what they *showed*. **For UI/UX research the visual side is usually more valuable.** Skipping it is the most common reason teardowns lack texture.
    >
-   > Resolve in this order:
-   > 1. **Native runtime ingestion** — if your runtime/model can ingest a YouTube URL directly (some models support this), pass the URL with the prompts in `visual-ux-prompts.md`. Skip the rest.
-   > 2. **Bundled transcript helper** (works in any runtime with shell access): `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt` — uses `yt-dlp` (preferred) or falls back to `youtube-transcript-api` via `uvx`. Add `--timestamps` for `[MM:SS]` cue prefixes.
-   > 3. **Bundled full-capture helper** (homepage + multiple videos for one competitor): `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>`.
-   > 4. **External YouTube skill** — if a `youtube-transcript`-style skill is co-installed (e.g. via `npx skills add ZeroPointRepo/youtube-skills` or a similar plugin), invoke it instead. Same output shape.
-   > 5. **No transcript available** — if all of the above fail (e.g. captions disabled, video unlisted), document the gap explicitly in the Visual Capture evidence table. Do not try to substitute WebFetch.
+   > **DO NOT use WebFetch on YouTube URLs or auth-walled / SPA-rendered apps.** WebFetch returns only page chrome (header / footer / nav / "Sign in") for YouTube, and only the title + empty `<div id="root">` for client-rendered apps. Real content needs JS execution.
+   >
+   > Resolve in this priority order (full detail in `references/visual-ingestion-guide.md`):
+   > 1. **Native runtime ingestion** — if your runtime can ingest a YouTube URL directly, pass it with the prompts in `visual-ux-prompts.md`. Skip the rest.
+   > 2. **Browser-driver scrubbing** (preferred for visual frames) — playwright / chrome-devtools / browser-MCP. Read the transcript first to pick 5–10 *structurally meaningful* timestamps (intro, first UI shown, "wow moment", any skipped step, closing CTA), then for each timestamp: navigate to `youtube.com/watch?v=<id>&t=<seconds>`, inject `document.querySelector('video').pause(); v.currentTime=<T>`, screenshot the player. **Deliberate frames beat random frames.**
+   > 3. **Bundled transcript helper** (audio side, any runtime with shell): `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt`.
+   > 4. **Bundled keyframes helper** (visual side fallback, when no browser MCP): `bash scripts/youtube_keyframes.sh "<url>" --out-dir ./frames --max-frames 12`. Programmatic scene-change extraction with fallback to fixed-interval.
+   > 5. **Bundled full-capture helper** (homepage + multiple videos for one competitor): `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>`.
+   > 6. **External YouTube skill** — if a `youtube-transcript`-style skill is co-installed, invoke it instead.
+   > 7. **No content available** — if all of the above fail, document the gap explicitly in the Visual Capture evidence table. Do not try to substitute WebFetch.
+   >
+   > Same anti-pattern applies to **auth-walled / SPA pages**: use the browser driver, navigate, wait for content, screenshot — never WebFetch.
 4. **Score using rubric** — Apply the 12-dimension rubric below to produce a numeric scorecard for each competitor and your own product. Dimension 3 (UX) MUST cite both review-based evidence AND visual evidence captured in step 3.  
    _Validation checkpoint: Every dimension should have a score and at least one supporting evidence note._
 5. **Generate outputs** — Populate the templates in `references/analysis-templates.md` (Feature Matrix, Pricing Analysis, SWOT, Positioning Map, UX Audit). The UX Audit should incorporate visual findings from step 3.

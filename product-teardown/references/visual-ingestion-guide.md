@@ -4,31 +4,104 @@ How to capture the *visible product surface* — homepage UI, first-party demo v
 
 Purpose: text-only signals (reviews, job posts, pricing pages) miss what UI/UX actually teaches. This guide covers the inputs, capture tooling, and folder layout. The structured prompts that consume the captured material live in `visual-ux-prompts.md`.
 
-## ⚠️ Critical anti-pattern: WebFetch on YouTube URLs
+## ⚠️ Critical anti-pattern: WebFetch on YouTube URLs (and SPA pages)
 
-**Do not use any tool labelled "WebFetch", "URL fetch", or generic HTTP-get on YouTube URLs.** YouTube's page is heavily client-rendered and protected; what the agent gets back is the page chrome only — header, footer, nav, "Sign in" button — never transcript content, never frame data, never description text in any useful form.
+**Do not use any tool labelled "WebFetch", "URL fetch", or generic HTTP-get for:**
+1. **YouTube URLs** — the page is heavily client-rendered and protected. WebFetch returns only chrome (header, footer, nav, "Sign in" button); never transcript, never visual frames, never description text.
+2. **Auth-walled or SPA-rendered apps** (`app.*.com/signup`, dashboards, app shells) — WebFetch gets only the static HTML shell, typically just the title and a `<div id="root">`. Real content lives behind JS execution.
 
-If you find yourself reaching for WebFetch when the input is a `youtube.com/watch?v=...` or `youtu.be/...` URL, **stop**. Use one of the resolution paths below instead.
+If you find yourself reaching for WebFetch on either, **stop** — use a browser driver instead. (See path 2 below.)
 
-### Resolution path (in order)
+### Visual content has two halves — capture both
 
-| # | Method | When to use | How |
-|---|--------|------------|-----|
-| 1 | **Native URL ingestion** | Your runtime/model accepts YouTube URLs directly and reasons about video content | Pass the URL with the prompt from `visual-ux-prompts.md`. No download. |
-| 2 | **Bundled transcript helper** | Default for runtimes with shell access | `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt` (add `--timestamps` for `[MM:SS]` prefixes) |
-| 3 | **Bundled full-capture helper** | You're capturing homepage + multiple videos for one competitor | `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>` |
-| 4 | **External YouTube skill** | A focused YouTube skill is co-installed | Invoke it (e.g. `youtube-transcript`-style skills). Same output shape, same downstream consumption. |
-| 5 | **Document gap** | All of the above fail (captions disabled, video unlisted, network blocked) | Note explicitly in the Visual Capture evidence table. Do **not** substitute WebFetch. |
+The skill consistently underestimates this. **What was said** (audio/transcript) and **what was shown** (visual frames) are independent signals and answer different questions:
 
-### Known compatible external skills
+| Side | Tool | Use for |
+|------|------|---------|
+| Audio / what was said | `scripts/youtube_transcript.sh` (or any transcript skill) | Quotes, claims, narrative arc, pacing |
+| Visual / what was shown | Browser-driver scrubbing (preferred) OR `scripts/youtube_keyframes.sh` (fallback) | UI layout, hero/empty/error states, micro-interactions, friction shown vs hidden |
 
-These can stand in for path 2/3 if your environment prefers them:
+For a UI/UX teardown the **visual side is usually more valuable** — the demo says "click Create" but the frame shows *where* Create lives, what state preceded it, what animation runs after.
+
+### Resolution path (in priority order)
+
+| # | Method | When | How |
+|---|--------|------|-----|
+| 1 | **Native URL ingestion** | Your runtime accepts YouTube URLs directly and reasons about video content | Pass URL with prompts from `visual-ux-prompts.md`. No download. |
+| 2 | **Browser-driver scrubbing** (preferred for visual) | You have playwright / chrome-devtools / a browser-MCP available — true for most modern agents | Read transcript first to find structurally meaningful timestamps (intro, first UI shown, "wow moment", failure-or-skipped, closing CTA). Then for each: navigate to `https://youtube.com/watch?v=<id>&t=<seconds>`, run `document.querySelector('video').pause(); document.querySelector('video').currentTime = <seconds>;`, wait 500–1000ms for the frame to render, screenshot the player region. **Aim for 5–10 deliberately chosen frames, not 50 random ones.** |
+| 3 | **Bundled transcript helper** | Audio side, any runtime with shell access | `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt` (add `--timestamps` for `[MM:SS]` prefixes) |
+| 4 | **Bundled keyframes helper** (fallback for visual) | Browser MCP unavailable, only shell access | `bash scripts/youtube_keyframes.sh "<url>" --out-dir ./frames --max-frames 12`. Programmatic — extracts scene-change frames or evenly-spaced frames. Produces `frames/manifest.json` mapping each frame to its timestamp. |
+| 5 | **Bundled full-capture helper** | You're capturing homepage + multiple videos for one competitor | `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>` |
+| 6 | **External YouTube skill** | A focused YouTube skill is co-installed | Invoke it (e.g. `youtube-transcript`-style skills). Same output shape. |
+| 7 | **Document gap** | All of the above fail (captions disabled, video unlisted, network blocked) | Note explicitly in the Visual Capture evidence table. Do **not** substitute WebFetch. |
+
+### Path 2 in detail: browser-driver video frame capture
+
+This is the **right default** when a browser MCP is available. The agent picks the timestamps; the runtime does the work.
+
+1. Pull the transcript via path 3 first. Skim it for structurally meaningful moments — usually 5–10 of these per demo: opening claim, first product surface shown, the "wow moment", any place the narrator skips ahead ("and now we just…"), the closing CTA. **You're building a storyboard, not catching every transition.**
+2. For each chosen timestamp `T` (in seconds):
+   - Navigate to `https://www.youtube.com/watch?v=<VIDEO_ID>&t=<T>` (the `&t=` will start the player at `T`).
+   - Inject JS to pause + seek deterministically:
+     ```js
+     const v = document.querySelector('video');
+     v.pause();
+     v.currentTime = <T>;
+     ```
+   - Wait 500–1000ms for the frame to render.
+   - Take a screenshot of the page (or just the player region if your screenshot API supports clipping).
+   - Save as `<competitor-slug>/first-party-demo/frame-<T>s.png`.
+3. Build a `manifest.json` with `{ "video_url", "frames": [{ "file", "timestamp_seconds" }] }` so prompt 2/3 in `visual-ux-prompts.md` can correlate.
+
+This produces ~8 deliberately chosen frames vs. ~30 mechanically detected ones — and the deliberate ones make better evidence in the downstream UX audit.
+
+### Path 4 in detail: scripted keyframes (fallback)
+
+When no browser is available, the bundled helper does the closest equivalent programmatically:
+
+```bash
+bash scripts/youtube_keyframes.sh "<url>" \
+  --out-dir ./frames \
+  --max-frames 12 \
+  --threshold 0.3      # 0.4+ for screencasts with frequent cuts; 0.2 for live talks
+```
+
+It downloads the video at ≤720p (default), runs `ffmpeg`'s scene-change detector, and falls back to fixed-interval extraction if the detector finds too few frames. Produces `frames/frame-NNN.jpg` plus `frames/manifest.json` with timestamps. Trade-off: less selective than browser-driver scrubbing but works in headless / CI environments.
+
+### Capturing auth-walled / SPA-rendered pages (signup, dashboard, app shells)
+
+Same anti-pattern applies — WebFetch on `app.example.com/signup` typically returns only the page title and an empty `<div id="root">`. Use the browser driver instead:
+
+1. Navigate to the signup / dashboard URL.
+2. Wait for `networkidle` or for a known late-loading element (`waitFor` selector).
+3. Take a full-page screenshot.
+4. Optionally type into form fields to reveal validation/error states — these often surface UX evidence (e.g. weak password requirements, missing fields, mis-targeted copy) that's invisible from a single snapshot.
+
+### Subdomain inventory (capture all of them)
+
+Most products span multiple subdomains and the *asymmetric polish* between them is itself a structural finding. Walk this checklist for every competitor:
+
+| Subdomain pattern | What it represents |
+|-------------------|---------------------|
+| `<root>.com` | Marketing surface |
+| `app.*` / `dashboard.*` / `console.*` | Buyer / customer side |
+| `<provider-side>.*` (e.g. `expert.*`, `host.*`, `creator.*`) | Seller / supply side |
+| `docs.*` | Developer/integrator surface |
+| `blog.*` | Editorial / SEO surface |
+| `status.*` | Operational maturity |
+| `partners.*` | Channel motion |
+
+Capture each. Asymmetric polish (e.g. buyer side polished, seller side unfinished) is a structural signal, not a cosmetic detail — usually a leading indicator of supply-side fragility.
+
+### Known compatible external skills (alternatives to bundled helpers)
+
+These cover paths 3 and 4 if your environment prefers them:
 
 - [`intellectronica/agent-skills/youtube-transcript`](https://gist.github.com/intellectronica/6178110791dc19a05d7c0173118fd48e) — minimal skill using `youtube-transcript-api`, gist-only.
 - [`zerowing113/claude-youtube-skill`](https://github.com/zerowing113/claude-youtube-skill) — compiles videos into reference articles with embedded player and clickable timestamps.
 - ZeroPointRepo `youtube-skills` (via `npx skills add ZeroPointRepo/youtube-skills`) — multiple variants including full transcript fetch.
 
-The bundled `scripts/youtube_transcript.sh` is intentionally tool-equivalent to these — its output is plain transcript text (or VTT with `--raw-vtt`), so it composes with the same downstream prompts.
+The bundled scripts are intentionally output-shape-equivalent to these so you can swap freely.
 
 ## Why three sources
 
