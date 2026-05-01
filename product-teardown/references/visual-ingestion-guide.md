@@ -4,6 +4,32 @@ How to capture the *visible product surface* — homepage UI, first-party demo v
 
 Purpose: text-only signals (reviews, job posts, pricing pages) miss what UI/UX actually teaches. This guide covers the inputs, capture tooling, and folder layout. The structured prompts that consume the captured material live in `visual-ux-prompts.md`.
 
+## ⚠️ Critical anti-pattern: WebFetch on YouTube URLs
+
+**Do not use any tool labelled "WebFetch", "URL fetch", or generic HTTP-get on YouTube URLs.** YouTube's page is heavily client-rendered and protected; what the agent gets back is the page chrome only — header, footer, nav, "Sign in" button — never transcript content, never frame data, never description text in any useful form.
+
+If you find yourself reaching for WebFetch when the input is a `youtube.com/watch?v=...` or `youtu.be/...` URL, **stop**. Use one of the resolution paths below instead.
+
+### Resolution path (in order)
+
+| # | Method | When to use | How |
+|---|--------|------------|-----|
+| 1 | **Native URL ingestion** | Your runtime/model accepts YouTube URLs directly and reasons about video content | Pass the URL with the prompt from `visual-ux-prompts.md`. No download. |
+| 2 | **Bundled transcript helper** | Default for runtimes with shell access | `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt` (add `--timestamps` for `[MM:SS]` prefixes) |
+| 3 | **Bundled full-capture helper** | You're capturing homepage + multiple videos for one competitor | `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>` |
+| 4 | **External YouTube skill** | A focused YouTube skill is co-installed | Invoke it (e.g. `youtube-transcript`-style skills). Same output shape, same downstream consumption. |
+| 5 | **Document gap** | All of the above fail (captions disabled, video unlisted, network blocked) | Note explicitly in the Visual Capture evidence table. Do **not** substitute WebFetch. |
+
+### Known compatible external skills
+
+These can stand in for path 2/3 if your environment prefers them:
+
+- [`intellectronica/agent-skills/youtube-transcript`](https://gist.github.com/intellectronica/6178110791dc19a05d7c0173118fd48e) — minimal skill using `youtube-transcript-api`, gist-only.
+- [`zerowing113/claude-youtube-skill`](https://github.com/zerowing113/claude-youtube-skill) — compiles videos into reference articles with embedded player and clickable timestamps.
+- ZeroPointRepo `youtube-skills` (via `npx skills add ZeroPointRepo/youtube-skills`) — multiple variants including full transcript fetch.
+
+The bundled `scripts/youtube_transcript.sh` is intentionally tool-equivalent to these — its output is plain transcript text (or VTT with `--raw-vtt`), so it composes with the same downstream prompts.
+
 ## Why three sources
 
 | Source | What it teaches |
@@ -80,13 +106,22 @@ Alternatives if `capture-website-cli` is unavailable: `playwright screenshot <ur
 
 ### Video transcripts (Path B only)
 
+**Canonical path**: use the bundled helper. It handles VTT parsing, dedups the overlapping cues YouTube auto-captions produce, and falls back to `uvx + youtube-transcript-api` if `yt-dlp` is missing.
+
+```bash
+bash scripts/youtube_transcript.sh "<youtube-url>" --out transcript.txt
+bash scripts/youtube_transcript.sh "<youtube-url>" --timestamps --out transcript.ts.txt
+```
+
+**Manual equivalent** (only if you can't use the helper for some reason):
+
 ```bash
 yt-dlp --write-auto-sub --skip-download --sub-format vtt --sub-lang en \
   -o "%(id)s.%(ext)s" <youtube-url>
 
-# vtt → plain text (strip timestamps)
-sed -E '/^WEBVTT|^[0-9:.]+ -->|^[[:space:]]*$/d; s/<[^>]*>//g' input.en.vtt \
-  > transcript.txt
+# vtt → plain text, strip timestamps and dedup overlapping cues
+sed -E '/^WEBVTT|^[0-9:.]+ -->|^[[:space:]]*$|^Kind:|^Language:/d; s/<[^>]*>//g' \
+  input.en.vtt | awk 'NF && $0 != prev { print; prev = $0 }' > transcript.txt
 ```
 
 ### Video keyframes (Path B only, when runtime needs visual frames)
