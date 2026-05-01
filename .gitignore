@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ruff_cache/
+
+# Captured visuals (per-run output of scripts/capture_visuals.sh)
+visuals/
+*.png
+*.jpg
+*.mp4
+*.webm
+*.vtt
+
+# Allow images in repo if any are added intentionally to assets/
+!assets/**/*.png
+!assets/**/*.jpg
+
+# Editor
+.vscode/
+.idea/
+*.swp
