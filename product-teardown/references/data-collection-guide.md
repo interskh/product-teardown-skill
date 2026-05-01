@@ -73,6 +73,32 @@ This guide outlines systematic approaches for gathering competitive intelligence
 5. **No employee poaching for intelligence** - Hiring decisions should be talent-driven, not intelligence-driven
 6. **Legal compliance** - Ensure data collection complies with local regulations
 
+## Capture every stat as a versioned tuple
+
+Competitive intel is a stream, not a snapshot. The single most valuable structural habit when collecting data is to capture every stat with provenance and a date so re-runs can detect drift.
+
+For every numeric or factual claim, record:
+
+```
+(value, source_url, capture_date)
+```
+
+Examples:
+
+```
+("83% resolution rate", "https://acme.example/", "2026-04-30")
+("19 YouTube subscribers", "https://www.youtube.com/@AcmeCorp", "2026-04-30")
+("Series A $12M", "https://www.crunchbase.com/...", "2026-04-30")
+```
+
+When re-running the teardown, diff each captured value against its prior version and surface the drift in the output as a *historical* line:
+
+```
+83% resolution rate (homepage stat as of 2026-04-30; was 87% on 2026-04-16 — declining)
+```
+
+This pattern lets stale claims age out gracefully rather than being silently overwritten. Use the watchlist output mode (see `analysis-templates.md` §6 — Watchlist Append-Log Template) when running this way.
+
 ## Update Cadence Recommendations
 
 | Data Type | Frequency | Trigger Events |

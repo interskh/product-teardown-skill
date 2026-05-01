@@ -18,6 +18,17 @@ compatibility: "Runtime-agnostic. Visual capture step uses capture-website-cli, 
 
 ---
 
+## Two output modes — pick before you start
+
+| Mode | Output shape | Use when |
+|------|--------------|----------|
+| **Mode 1 — One-shot** | Full teardown as a single doc, captured at one point in time | One-time strategic review, M&A diligence, board prep, frozen targets |
+| **Mode 2 — Watchlist** | Append-log structure with dated entries, claim-drift tracking, `<!-- Don't rewrite §1–§N -->` marker enforcing the appendable shape | Any target you'll re-research more than once — active competitors, fast-moving categories, GTM-shared docs |
+
+The skill defaults to Mode 1, but **Mode 2 produces dramatically more durable docs**. The canonical question is: *will I look at this in 6 weeks?* If yes, ship Mode 2. See `references/analysis-templates.md` §6 for the watchlist append-log template, and `references/data-collection-guide.md` for the `(value, source_url, capture_date)` tuple convention that makes claim-drift tracking work.
+
+---
+
 ## When to Use
 
 - Before a product strategy or roadmap session
@@ -147,7 +158,20 @@ Apply this pattern to all 12 dimensions for each competitor. For Dimension 3 (UX
 
 > Full template markdown is in `references/analysis-templates.md`. Abbreviated reference below.
 
-### Feature Comparison Matrix
+### Bidirectional Gap Tables (primary comparison artifact)
+
+**Symmetric scorecards summarise; *directional* gap tables drive decisions.** For every comparison, produce two tables:
+
+1. **What [Their Product] has that [Our Product] doesn't** — each row: their capability, our gap, strategic implication, action option (build / punt / counter)
+2. **What [Our Product] has that [Their Product] doesn't** — each row: our capability, their gap, why it matters, how to weaponise
+
+Each row should be specific enough to become a roadmap ticket or a sales-deck bullet. Symmetric "Feature X: Us 4, Them 3" doesn't tell you what to *do*; the directional version tells you what to build, what to ignore, and what to weaponise.
+
+See `references/analysis-templates.md` §5 for the full template.
+
+### Feature Comparison Matrix (summary only)
+
+Use the symmetric matrix as a *summary* artifact (one slide, executive-level), not the primary comparison artifact:
 
 Rows: core features, pricing tiers, platform capabilities (web, iOS, Android, API).  
 Columns: your product + up to 3 competitors.  

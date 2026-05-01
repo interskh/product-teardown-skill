@@ -148,7 +148,99 @@
 
 ---
 
-## 5. Battle Card Template
+## 5. Bidirectional Gap Tables (preferred over symmetric Feature Matrix)
+
+Symmetric scorecards summarise; *directional* gap tables drive decisions. For every comparison, produce two tables — one per direction. Each row should be specific enough that it could become a roadmap ticket.
+
+### What [Their Product] has that [Our Product] doesn't
+
+| Capability / surface | Their version | Our gap | Strategic implication | Action option |
+|----------------------|---------------|---------|------------------------|---------------|
+| [e.g., AI-suggested ICP enrichment] | Inferred from demo at 02:15 — auto-fills firmographic data | Manual entry only | They reduce TTFV by ~40s on average | Build (4 wks) / Punt (focus elsewhere) / Counter (emphasise our verified-data angle) |
+| | | | | |
+| | | | | |
+
+### What [Our Product] has that [Their Product] doesn't
+
+| Capability / surface | Our version | Their gap | Why this matters | How to weaponise |
+|----------------------|-------------|-----------|------------------|-------------------|
+| [e.g., Per-tenant audit log] | SOC2 ready, line-by-line | No equivalent in their product | Tier-1 enterprise blocker for them | Add to comparison page; brief sales on SOC2 conversations |
+| | | | | |
+| | | | | |
+
+**Why this beats a symmetric matrix**: a symmetric "Feature X: Us 4, Them 3" doesn't tell you what to *do*. The directional version tells you what to build, what to ignore, and what to weaponise — every row is actionable.
+
+The 12-dimension scorecard in `scoring-rubric.md` is still useful, but as a *summary* artifact (one slide, executive-level). The bidirectional gap tables should be the primary comparison artifact and the place roadmap conversations start.
+
+---
+
+## 6. Watchlist Append-Log Template
+
+Use this template when running the skill in **Mode 2 — watchlist** (see SKILL.md). Mode 2 is the right default for any target you'll re-research more than once: the structure absorbs new findings cheaply rather than producing a one-shot doc that rots within weeks.
+
+```markdown
+# [Competitor] Teardown — Watchlist
+
+**Status:** ACTIVE | **Re-checked:** YYYY-MM-DD | **Owner:** [Name]
+**Mode:** 2 (watchlist) | **First captured:** YYYY-MM-DD
+
+<!-- New findings go below, newest at top, dated. Don't rewrite §1–§7. -->
+
+## §0 Latest delta (newest at top)
+
+### YYYY-MM-DD — [one-line headline]
+- **Observed:** [URL or screenshot ref] — [exact change]
+- **Drift from prior:** [stat as of new date; was prior on prior date]
+- **Implication:** [what this changes for our roadmap, sales, or positioning]
+
+### YYYY-MM-DD — [previous headline]
+- ...
+
+---
+
+## §1 Snapshot (don't rewrite — append to §0 instead)
+[Original captured state, frozen at first-capture date]
+
+## §2 Pricing
+[...]
+
+## §3 Public interface / API surface
+[...]
+
+## §4 UX audit — including "What's NOT shown"
+[...]
+
+## §5 Verbatim founder positioning
+[...]
+
+## §6 Bidirectional gaps
+[...]
+
+## §7 Things to watch (open questions)
+[...]
+```
+
+### Conventions
+
+- **Append-only history**: every re-check writes a dated entry to `§0 Latest delta`. Sections §1–§7 are *frozen* — they capture what was true at first capture. Drift is recorded in §0, not by overwriting §1–§7.
+- **Claim-drift format**: every stat that changes should appear in §0 as `<new value> as of <new date>; was <prior value> on <prior date>`.
+- **Marker**: the literal HTML comment `<!-- New findings go below, newest at top, dated. Don't rewrite §1–§7. -->` enforces the appendable shape — it makes the convention visible to future-you (and to any agent re-running the skill).
+- **Status field**: `ACTIVE` (re-check periodically), `WATCH` (only re-check on triggering event), `ARCHIVED` (no longer relevant). Helps prioritise the watchlist queue.
+
+### When to use Mode 2 over Mode 1
+
+| Choose Mode 2 (watchlist) when | Choose Mode 1 (one-shot) when |
+|-------------------------------|-------------------------------|
+| You'll re-check this competitor in <12 months | One-time strategic review |
+| The target is in active development (frequent releases) | Acquisition target, frozen | 
+| You'll share this doc with sales / GTM (they need fresh stats) | Internal-only board prep |
+| The category is unsettled (positioning still moving) | Mature category, slow change |
+
+The skill defaults to Mode 1, but **Mode 2 produces dramatically more durable docs** — the canonical question to ask is *"will I look at this in 6 weeks?"* If yes, Mode 2.
+
+---
+
+## 7. Battle Card Template
 
 ### Competitor: [Name]
 **Last Updated:** [Date] | **Confidence:** High/Med/Low
