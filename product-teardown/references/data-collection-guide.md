@@ -73,6 +73,39 @@ This guide outlines systematic approaches for gathering competitive intelligence
 5. **No employee poaching for intelligence** - Hiring decisions should be talent-driven, not intelligence-driven
 6. **Legal compliance** - Ensure data collection complies with local regulations
 
+## Source-tier classification
+
+Reviews and third-party coverage vary in epistemic weight. Classify every external source before using it as evidence — and never average sentiment across tiers.
+
+| Tier | What qualifies | Examples | Treat as |
+|------|----------------|----------|----------|
+| **Hands-on review** | Independent reviewer who actually used the product, 8+ minutes, shows real workflow with on-screen evidence of friction or delight | YouTube reviewer with no sponsorship disclosure walking through a real task; in-depth blog post with screenshots of failure paths | High signal — quote verbatim |
+| **Sponsored content** | Paid placement, free product credits, "this video is sponsored by…", press tour | TechCrunch sponsored launch piece; YouTuber with disclosure; a TestingCatalog or BetaList feature where the company submitted | Press release tier — useful for *positioning the vendor chose*, not for UX truth |
+| **Press-release rewrite** | Tech-blog rewriting an announcement with no hands-on evaluation | Most TechCrunch / VentureBeat / The Information short pieces on funding rounds | Press release tier |
+| **Analyst opinion** | Gartner / Forrester / G2 grid / Trust Radius categorical placement | "G2 Leader for Q4 2026" badge on the homepage; magic quadrant placement | Strategic signal (category position), not UX signal |
+| **Community discussion** | Reddit, HN, Discord, Slack, X/Twitter threads | r/SaaS thread, HN front-page comments, Discord channel | Honest but anecdotal — quote verbatim, don't aggregate |
+
+**Don't average sentiment across tiers.** A sponsored video and a hands-on review are different evidence types. Surface them separately in the output. Sponsored coverage answers "what does the vendor want said about them"; hands-on review answers "what's the product actually like to use."
+
+## Verbatim founder positioning quotes
+
+Capture as a separate category from marketing copy — these are stickier and more reusable. Sources:
+
+- **YC launch posts** — pinned on top of `https://www.ycombinator.com/launches`. Often the cleanest founder framing.
+- **Demo video narration** — capture verbatim with timestamp: `(speaker, "quote", source_url, "00:50")`
+- **Podcast and conference interviews** — search for `<founder name> podcast` / `<founder name> talk`
+- **Footer slogans** — often more honest than the headline (the headline is for SEO; the footer is what they want remembered)
+- **Twitter/X bios and pinned posts** — `https://x.com/<founder_handle>` and the pinned tweet
+- **Founder substack / personal blog** — when present, this is the *closest* to founder thinking
+
+Format every captured quote as:
+
+```
+"<verbatim>" — <speaker>, <source_url>, <date> [<timestamp if video>]
+```
+
+Don't paraphrase. Don't summarise. The verbatim phrasing is the strategic data — it tells you the position the founder will defend, the vocabulary they'll insist on in press, and the framing they'll bring to investors.
+
 ## Capture every stat as a versioned tuple
 
 Competitive intel is a stream, not a snapshot. The single most valuable structural habit when collecting data is to capture every stat with provenance and a date so re-runs can detect drift.

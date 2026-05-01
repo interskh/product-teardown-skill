@@ -29,6 +29,59 @@ The skill defaults to Mode 1, but **Mode 2 produces dramatically more durable do
 
 ---
 
+## Core analysis rules
+
+These are global rules that apply to every section of every teardown produced by this skill, regardless of mode.
+
+### Rule 1 — Tag every claim as Observed or Inferred
+
+Every claim in the output must carry a label:
+
+- **Observed** — the claim is anchored to a URL, timestamp, screenshot reference, or direct quote. Reader can verify it without trusting you.
+- **Inferred** — the claim is reasoned from indirect signals. The inference chain MUST be stated alongside the claim.
+
+```markdown
+✓ Observed: Pricing page lists 3 tiers — Free / Pro $20/mo / Enterprise contact-sales
+  (https://example.com/pricing as of 2026-04-30; screenshot pricing-2026-04-30.png)
+
+✓ Inferred: Likely sales-led motion above $20/mo
+  Chain: 70% of LinkedIn job postings in last 60 days are AE/SDR roles + the
+  Enterprise tier hides pricing + 4 of 5 case studies are Fortune 1000
+
+✗ Bad (no label, no chain): "They're moving upmarket."
+```
+
+Inferences without a chain don't pass review. If you can't state the chain, don't make the claim.
+
+### Rule 2 — Capture "what's NOT shown" alongside what is
+
+Negative space carries strategic information. For every UX audit, demo analysis, and competitive section, also enumerate what the product *deliberately or accidentally hides*:
+
+- Pricing flow that 404s or requires a sales call
+- Empty states absent from the demo video
+- Error / failure states absent from screenshots
+- Decline / cancel / abort gestures the demo skips
+- Multi-user or escalation paths not shown
+- Mobile parity gaps for desktop-demoed flows
+
+Treat these absences as findings, not gaps in your research. They're often where competitive opportunities live — the vendor is hiding them deliberately.
+
+### Rule 3 — Don't average sentiment across source tiers
+
+Reviews vary in epistemic weight. Sponsored coverage is closer to a press release than a review; community discussion is more honest but lower-resolution. Classify every third-party source before averaging anything (full taxonomy in `references/data-collection-guide.md` §Source-tier classification):
+
+| Tier | Examples | Treat as |
+|------|----------|----------|
+| Hands-on review | Independent reviewer who actually used the product, 8+ minutes, shows real workflow | High signal |
+| Sponsored content | Disclosed sponsorship, free product credits, "this video is sponsored by…" | Press release tier |
+| Press-release rewrite | Tech-blog rewriting a launch announcement with no hands-on | Press release tier |
+| Analyst opinion | Gartner/Forrester/G2 categorical placement | Strategic signal, not UX signal |
+| Community discussion | Reddit, HN, Discord, Slack threads | Honest but anecdotal — quote verbatim, don't aggregate |
+
+Don't average a sponsored video and a hands-on review into one "third-party sentiment" number. Surface them separately.
+
+---
+
 ## When to Use
 
 - Before a product strategy or roadmap session
@@ -197,6 +250,20 @@ Onboarding: TTFV (minutes), steps to activation, CC-required, onboarding wizard 
 Key workflows: steps, friction points, comparative score (yours vs. theirs).  
 Mobile: iOS/Android ratings, feature parity, top complaint and praise.  
 Navigation: global search, keyboard shortcuts, in-app help.
+
+**What's NOT shown** (per Core Rule 2 — required subsection): enumerate flows, surfaces, and states the product hides. Pricing flow that 404s, expert/cancel/decline gestures skipped in demos, error states absent from screenshots, multi-user paths that aren't demonstrated, mobile parity gaps for desktop-only flows. These absences carry strategic information.
+
+### Verbatim Founder Positioning Quotes
+
+Capture verbatim founder positioning quotes — separately from marketing copy — from:
+
+- YC launch posts and demo days
+- Demo video narration ("00:50: 'Set up in under 2 minutes'")
+- Podcast and conference interviews
+- Footer slogans (often more honest than the headline)
+- Twitter/X bios and pinned posts
+
+These are the positions the founders themselves chose to defend. They're stickier than homepage marketing copy and they're reusable strategic vocabulary you can co-opt or counter. Tag each quote with `(speaker, source URL, date)`. Don't paraphrase — verbatim is the entire point.
 
 ### Action Items
 
