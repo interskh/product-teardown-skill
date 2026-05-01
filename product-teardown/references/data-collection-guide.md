@@ -73,6 +73,69 @@ This guide outlines systematic approaches for gathering competitive intelligence
 5. **No employee poaching for intelligence** - Hiring decisions should be talent-driven, not intelligence-driven
 6. **Legal compliance** - Ensure data collection complies with local regulations
 
+## Founder + investor depth (often more predictive than current product)
+
+For each named founder, capture:
+
+| Field | Why it matters |
+|-------|----------------|
+| Prior startups (with outcomes — sold, shut, still running) | Tells you *what they'll build next* if this fails |
+| Prior employers + roles | Reveals network and category exposure |
+| Patents, papers, OSS contributions | Technical depth signal — distinguishes "engineer who can build it" from "salesperson who outsourced it" |
+| Educational background | Lower signal but free to capture — flag PhDs in adjacent fields |
+| Twitter / X / LinkedIn handles | Where they signal next moves |
+| Public talks / podcasts | Most candid framings — see Verbatim Founder Quotes |
+
+For YC companies specifically:
+
+- **YC partner / group / batch** — `https://www.ycombinator.com/companies/<name>` lists the founders and often the partner. The partner identity informs deal sourcing and follow-on capital — different YC partners cluster different bets.
+- **Demo Day pitch** — when public, the YC pitch is often the cleanest founder framing of all.
+
+For non-YC companies, equivalent signals: lead investor, board members, advisors, prior funding history.
+
+## Channel inventory + counts
+
+Capture every owned channel for the product, with follower/subscriber counts and posting cadence. Sub counts especially are instant stage-checks more honest than any homepage stats banner.
+
+| Channel | What to capture | Format |
+|---------|-----------------|--------|
+| Twitter / X | URL, follower count, posts/week | `(url, 1.2K followers, 3/week, captured 2026-04-30)` |
+| LinkedIn (company page) | URL, follower count, posts/month | same |
+| YouTube | Channel URL, subscriber count, video count, last upload | `(url, 19 subs, 2 videos, last upload 2026-03-15)` |
+| Discord / Slack | Invite URL if public, member count, channel structure | same |
+| GitHub org | URL, public repo count, contributors, stars on flagship | same |
+| Blog / Substack | URL, post count, last published, author bylines | same |
+| Status page | URL, incident count last 90d, uptime claim | same |
+
+A 19-sub YouTube channel + 2 videos tells you stage faster than any homepage claim — capture and surface this prominently in §1 Snapshot.
+
+## Public-interface-contract capture (for protocol / API / MCP / SDK products)
+
+When the target product integrates as a protocol implementation, MCP server, OpenAPI service, plugin host, or developer SDK, the **public interface contract IS the product surface** — capture it deliberately.
+
+For each, attempt to extract:
+
+| Field | Where to find it |
+|-------|------------------|
+| Tool / endpoint / method names + signatures | Demo video terminal scrollback, `npx <pkg>` help output, public docs, OpenAPI JSON |
+| Call pattern | `push` / `poll` / `SSE` / `webhook` / `streaming` / `pub-sub` |
+| Auth model | API key, OAuth, mTLS, JWT, anonymous |
+| Rate limits + quotas | Pricing page, docs, or 429 response examples |
+| Error model | Error code conventions, retry semantics, idempotency keys |
+| Versioning strategy | URL versioning vs header vs date-based |
+| SDK quality (if available) | Languages supported, last release, GitHub stars, issue close-rate |
+
+**Inference is allowed and often necessary** — many products don't publish complete API docs. State the chain (per Core Rule 1):
+
+```
+Inferred: Tool surface is `start_chat`, `get_chat_messages`, `close_chat`
+Chain: Demo video at 02:30 shows terminal output `mcp.tools.start_chat(...)`,
+       standard MCP naming convention prefixes verbs with object,
+       three calls visible in onboarding flow.
+```
+
+For protocol/category-defining products, also activate Dim 13 — Category Vocabulary in `scoring-rubric.md`.
+
 ## Source-tier classification
 
 Reviews and third-party coverage vary in epistemic weight. Classify every external source before using it as evidence — and never average sentiment across tiers.

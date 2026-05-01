@@ -240,7 +240,34 @@ The skill defaults to Mode 1, but **Mode 2 produces dramatically more durable do
 
 ---
 
-## 7. Battle Card Template
+## 7. Open Questions / Things to Watch
+
+Every teardown should explicitly enumerate the unknowns. Hidden unknowns become surprises; named unknowns become tracked questions.
+
+### Format
+
+For each open question:
+
+| # | Question | Why it matters | Answerable by | Re-check trigger |
+|---|----------|----------------|----------------|-------------------|
+| 1 | Will they raise a Series B? | Determines whether they go upmarket or consolidate | Crunchbase / press release | Every 8 weeks, or on news of competitor funding |
+| 2 | Will they introduce per-seat pricing? | Currently usage-based; per-seat would shift TAM | Their pricing page | Visualping alert; check monthly |
+| 3 | Will OpenClaw bundle a competing offering? | Would compress the entire category | OpenClaw release notes / blog | Quarterly OpenClaw release |
+| 4 | What happens to expert payouts as supply scales? | Supply-side fragility risk | Reddit / Discord supply-side complaints | Monthly community sweep |
+| 5 | Will the category settle on "H2A" or "A2H"? | Category vocabulary; activates Dim 13 | Analyst coverage / vendor convergence | Quarterly |
+
+### Conventions
+
+- **3–7 questions** per teardown. Fewer than 3 means you didn't think hard enough; more than 7 means you're listing concerns, not unknowns.
+- **Each question must be answerable by a specific future signal** — a pricing-page change, a funding announcement, a press release, an analyst report. Vague questions ("will they succeed?") aren't trackable.
+- **Date them and re-check in watchlist mode** — when running Mode 2, every re-check should review this list and update what's now resolved.
+- **Resolved questions move to a `## Resolved` section** rather than being deleted, so the watchlist preserves the historical thinking.
+
+This section is the bridge between a teardown (snapshot) and a watchlist (stream). It's the single most underrated section to include.
+
+---
+
+## 8. Battle Card Template
 
 ### Competitor: [Name]
 **Last Updated:** [Date] | **Confidence:** High/Med/Low

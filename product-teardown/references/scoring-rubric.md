@@ -65,6 +65,25 @@ This rubric provides a standardized framework for evaluating competitors across 
 - **Audit Trail**: Activity logging, access monitoring
 - **Privacy Controls**: Data retention policies, right to deletion
 
+### 8. Category Vocabulary - Weight: 0% by default (CONDITIONAL)
+
+**Activate this dimension** when the target is a protocol, standard, category-defining product, or anything whose strategic value depends on category naming (e.g., MCP servers, "AI agents," "co-pilots," "vertical SaaS"). Skip otherwise.
+
+For category-defining products, owning the term is often more valuable than owning a feature — terminology compounds compounding effects on everything from search to investor pitch decks to enterprise procurement.
+
+| Score | Definition | Example |
+|-------|------------|---------|
+| 1 | **Colliding term** — uses a term that already means something incompatible in the category. Sows confusion. | A product calling itself "H2A" when "H2A" already means the opposite direction in another framework |
+| 3 | **Neutral term inside an unsettled category** — uses a term that hasn't been claimed but isn't winning either | "Workflow automation tool" in a category where five other terms compete |
+| 5 | **The term the category will be called in 5 years** — sets the vocabulary; competitors will be forced to position relative to this term | Stripe owning "payments infrastructure"; Datadog owning "observability"; Anthropic owning "constitutional AI" |
+
+**When this dim activates**, weight it at 15–20% — for category-defining products it's a first-tier strategic concern, not an afterthought. Suggested rebalance: reduce Pricing or Features by the corresponding amount.
+
+**Evidence required**:
+- Inferred chain showing: who uses the term, what alternative terms compete, whether analysts have settled on a name yet
+- Verbatim founder quote claiming or rejecting the term (Verbatim Founder Quotes section)
+- Search-volume signal if available (which term gets searched more)
+
 ## Weighting Guidelines
 
 Default weights above suit most B2B SaaS evaluations. Adjust based on:

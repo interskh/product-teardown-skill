@@ -196,6 +196,9 @@ Capture recent mentions via Twitter/X API v2, Reddit, or LinkedIn. Look for recu
 | 10 | **Brand** | Generic, unmemorable | Decent positioning | Strong, differentiated |
 | 11 | **Community** | None | Forum / Slack | Active, vibrant community |
 | 12 | **Innovation** | No recent releases | Quarterly | Frequent, meaningful |
+| **13** | **Category Vocabulary** *(conditional — see below)* | Colliding term that means something else in the category | Neutral term in unsettled category | The term the category will be called in 5 years |
+
+**Conditional Dim 13** — activate only when the target is a protocol, standard, MCP server, category-defining product, or anything whose strategic value depends on category naming. Skip otherwise. When activated, weight at 15–20%. Full rubric in `references/scoring-rubric.md`.
 
 **Example completed row** (Competitor: Acme Corp, Dimension 3 – UX):
 
@@ -273,15 +276,20 @@ These are the positions the founders themselves chose to defend. They're stickie
 | Medium-term (1–3 mo) | Moderate | Launch free tier, improve onboarding TTFV, add top-requested integration |
 | Strategic (3–12 mo) | High | Enter new market, build API v2, achieve SOC2 Type II |
 
-### Stakeholder Presentation (7 slides)
+### Open Questions / Things to Watch
+
+3–7 explicit unknowns, each answerable by a specific future signal (a pricing-page change, funding announcement, press release, analyst report). Date them and re-check in watchlist mode. Resolved questions move to a `## Resolved` section rather than being deleted, preserving historical thinking. Full template in `references/analysis-templates.md` §7.
+
+### Stakeholder Presentation (8 slides)
 
 1. **Executive Summary** — Threat level (LOW/MEDIUM/HIGH/CRITICAL), top strength, top opportunity, recommended action
 2. **Market Position** — 2x2 positioning map
-3. **Feature Scorecard** — 12-dimension radar or table, total scores
+3. **Feature Scorecard** — 12-dimension (or 13 if Category Vocabulary applies) radar or table, total scores
 4. **Pricing Analysis** — Comparison table + key insight
-5. **UX Highlights** — What they do better (3 bullets) vs. where we win (3 bullets)
-6. **Voice of Customer** — Top 3 review complaints (quoted or paraphrased)
-7. **Our Action Plan** — Quick wins, medium-term, strategic priorities; Appendix with raw data
+5. **UX Highlights** — What they do better (3 bullets) vs. where we win (3 bullets) vs. **what they don't show** (per Core Rule 2)
+6. **Voice of Customer** — Top 3 verbatim review complaints (per Core Rule 3, classified by source tier — don't average)
+7. **Open Questions** — 3–7 unknowns we're tracking, with re-check triggers
+8. **Our Action Plan** — Quick wins, medium-term, strategic priorities; Appendix with raw data, founder/investor depth, channel inventory, public-interface contract (when applicable)
 
 ## Related References (in this skill)
 
