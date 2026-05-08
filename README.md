@@ -73,7 +73,7 @@ Codex CLI, Cursor, Gemini CLI, and others.
 Symlink (or copy) the skill folder into your skills directory:
 
 ```bash
-git clone https://github.com/<you>/product-teardown-skill.git ~/Projects/product-teardown-skill
+git clone https://github.com/interskh/product-teardown-skill.git ~/Projects/product-teardown-skill
 ln -s ~/Projects/product-teardown-skill/product-teardown ~/.claude/skills/product-teardown
 ```
 
