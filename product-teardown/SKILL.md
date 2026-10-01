@@ -111,7 +111,7 @@ Follow these steps in sequence to produce a complete teardown:
    >
    > Resolve in this priority order (full detail in `references/visual-ingestion-guide.md`):
    > 1. **Native runtime ingestion** — if your runtime can ingest a YouTube URL directly, pass it with the prompts in `visual-ux-prompts.md`. Skip the rest.
-   > 2. **Browser-driver scrubbing** (preferred for visual frames) — playwright / chrome-devtools / browser-MCP. Read the transcript first to pick 5–10 *structurally meaningful* timestamps (intro, first UI shown, "wow moment", any skipped step, closing CTA), then for each timestamp: navigate to `youtube.com/watch?v=<id>&t=<seconds>`, inject `document.querySelector('video').pause(); v.currentTime=<T>`, screenshot the player. **Deliberate frames beat random frames.**
+   > 2. **Browser-driver scrubbing** (preferred for visual frames) — playwright / chrome-devtools / browser-MCP. Read the transcript first to pick 5–10 *structurally meaningful* timestamps (intro, first UI shown, "wow moment", any skipped step, closing CTA), then for each timestamp: navigate to `youtube.com/watch?v=<id>&t=<seconds>`, inject `document.querySelector('video').pause(); document.querySelector('video').currentTime = <T>;`, screenshot the player. **Deliberate frames beat random frames.**
    > 3. **Bundled transcript helper** (audio side, any runtime with shell): `bash scripts/youtube_transcript.sh "<url>" --out transcript.txt`.
    > 4. **Bundled keyframes helper** (visual side fallback, when no browser MCP): `bash scripts/youtube_keyframes.sh "<url>" --out-dir ./frames --max-frames 12`. Programmatic scene-change extraction with fallback to fixed-interval.
    > 5. **Bundled full-capture helper** (homepage + multiple videos for one competitor): `bash scripts/capture_visuals.sh --competitor "<name>" --homepage <url> --first-party-demo <url> --third-party-review <url>`.
@@ -121,7 +121,7 @@ Follow these steps in sequence to produce a complete teardown:
    > Same anti-pattern applies to **auth-walled / SPA pages**: use the browser driver, navigate, wait for content, screenshot — never WebFetch.
 4. **Score using rubric** — Apply the 12-dimension rubric below to produce a numeric scorecard for each competitor and your own product. Dimension 3 (UX) MUST cite both review-based evidence AND visual evidence captured in step 3.  
    _Validation checkpoint: Every dimension should have a score and at least one supporting evidence note._
-5. **Generate outputs** — Populate the templates in `references/analysis-templates.md` (Feature Matrix, Pricing Analysis, SWOT, Positioning Map, UX Audit). The UX Audit should incorporate visual findings from step 3.
+5. **Generate outputs** — Populate the Gap Tables, SWOT, and Positioning Map templates in `references/analysis-templates.md`, the Feature Matrix in `references/competitive-analysis-frameworks.md`, and the Pricing Analysis and UX Audit from the Templates section below. The UX Audit should incorporate visual findings from step 3.
 6. **Build action plan** — Translate findings into the Action Items template (quick wins / medium-term / strategic).
 7. **Package for stakeholders** — Assemble the Stakeholder Presentation using outputs from steps 4–6.
 
@@ -212,7 +212,7 @@ Apply this pattern to all 12 dimensions for each competitor. For Dimension 3 (UX
 
 ## Templates
 
-> Full template markdown is in `references/analysis-templates.md`. Abbreviated reference below.
+> Full Gap Table, SWOT, Positioning Map, Watchlist, Open Questions, and Battle Card templates are in `references/analysis-templates.md`; the Feature Matrix template is in `references/competitive-analysis-frameworks.md`. Pricing Analysis, UX Audit, Action Items, and Stakeholder Presentation are defined only below.
 
 ### Bidirectional Gap Tables (primary comparison artifact)
 
@@ -245,7 +245,7 @@ For each competitor: 3–5 bullets per quadrant (Strengths, Weaknesses, Opportun
 
 ### Positioning Map
 
-2x2 axes (e.g., Simple ↔ Complex / Low Value ↔ High Value). Place each competitor and your product. Bubble size = market share or funding. See `references/analysis-templates.md` for ASCII and editable versions.
+2x2 axes (e.g., Simple ↔ Complex / Low Value ↔ High Value). Place each competitor and your product. Bubble size = market share or funding. Axis, position-table, and quadrant template: `references/analysis-templates.md` §3.
 
 ### UX Audit Checklist
 
@@ -297,8 +297,8 @@ These are the positions the founders themselves chose to defend. They're stickie
 - `references/visual-ingestion-guide.md` — homepage screenshot + demo/review video capture pipeline (added in this fork)
 - `references/visual-ux-prompts.md` — structured prompts for analyzing captured visuals (added in this fork)
 - `references/scoring-rubric.md` — full 12-dimension rubric with anchors
-- `references/analysis-templates.md` — Feature Matrix, SWOT, Positioning Map, UX Audit, Pricing Analysis, Action Items, Stakeholder Presentation templates
-- `references/competitive-analysis-frameworks.md` — Porter's Five Forces, Blue Ocean, JTBD background
+- `references/analysis-templates.md` — SWOT, Porter's Five Forces, Positioning Map, Win/Loss, Bidirectional Gap Tables, Watchlist, Open Questions, Battle Card templates
+- `references/competitive-analysis-frameworks.md` — Feature Matrix template; Porter's Five Forces, SWOT, Positioning Map steps, Blue Ocean background
 
 ## Related Upstream Skills
 
